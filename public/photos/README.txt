@@ -1,0 +1,3 @@
+Đặt ảnh kỷ niệm vào thư mục này.
+Khuyến nghị đặt tên: 01.webp, 02.webp, 03.webp...
+Sau đó thêm đường dẫn ảnh vào src/config.js.
