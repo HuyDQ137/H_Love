@@ -160,7 +160,7 @@ export class LoveWorld {
       mesh.position.set((Math.random() - 0.5) * spread, -10 - Math.random() * 18, -4 + Math.random() * 10);
       mesh.rotation.z = (Math.random() - 0.5) * 0.28;
       mesh.userData = {
-        speed: 0.025 + Math.random() * 0.018,
+        speed: 0.012 + Math.random() * 0.018,
         phase: Math.random() * Math.PI * 2,
         baseX: mesh.position.x,
         seed: index * 0.31,
