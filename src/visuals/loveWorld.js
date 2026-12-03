@@ -11,17 +11,24 @@ export class LoveWorld {
     this.canvas = canvas;
     this.config = config;
     this.scene = new THREE.Scene();
+    this.isMobile = matchMedia("(pointer: coarse)").matches || innerWidth < 768;
+    this.isLowPower = this.isMobile || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
     this.scene.fog = new THREE.FogExp2(config.colors.background, 0.038);
     this.camera = new THREE.PerspectiveCamera(48, innerWidth / innerHeight, 0.1, 100);
     this.camera.position.set(0, 0, 15);
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
-    this.renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+    this.renderer.setPixelRatio(Math.min(devicePixelRatio, this.isMobile ? 1.35 : 1.75));
     this.renderer.setSize(innerWidth, innerHeight);
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
 
     this.composer = new EffectComposer(this.renderer);
     this.composer.addPass(new RenderPass(this.scene, this.camera));
-    this.bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.9, 0.55, 0.65);
+    this.bloom = new UnrealBloomPass(
+      new THREE.Vector2(innerWidth, innerHeight),
+      this.isLowPower ? 0.7 : 0.9,
+      0.55,
+      0.65,
+    );
     this.composer.addPass(this.bloom);
 
     this.clock = new THREE.Clock();
@@ -41,7 +48,7 @@ export class LoveWorld {
   }
 
   makeStarField() {
-    const count = innerWidth < 640 ? 700 : 1300;
+    const count = this.isLowPower ? 550 : 1300;
     const positions = new Float32Array(count * 3);
     for (let i = 0; i < count; i += 1) {
       const radius = 14 + Math.random() * 30;
@@ -76,16 +83,19 @@ export class LoveWorld {
   showSphere() {
     this.clearPhotos();
     this.phase = "sphere";
-    this.camera.position.set(0, 0, innerWidth < 640 ? 17 : 15);
+    const portrait = innerWidth / innerHeight < 0.75;
+    this.camera.position.set(0, 0, portrait ? 17.5 : this.isMobile ? 16 : 15);
     this.sphereGroup = new THREE.Group();
     this.sphereGroup.scale.setScalar(0.01);
     this.scene.add(this.sphereGroup);
     this.photoMeshes = [];
 
     const count = this.textures.length;
-    const radius = innerWidth < 640 ? 4.4 : 4.9;
-    const geometry = new THREE.PlaneGeometry(1.55, 1.95);
-    const frameGeometry = new THREE.PlaneGeometry(1.68, 2.08);
+    const radius = portrait ? 3.85 : this.isMobile ? 4.35 : 4.9;
+    const photoWidth = portrait ? 1.28 : 1.55;
+    const photoHeight = portrait ? 1.62 : 1.95;
+    const geometry = new THREE.PlaneGeometry(photoWidth, photoHeight);
+    const frameGeometry = new THREE.PlaneGeometry(photoWidth + 0.13, photoHeight + 0.13);
 
     this.textures.forEach((texture, index) => {
       const y = 1 - (index / Math.max(1, count - 1)) * 2;
@@ -141,12 +151,13 @@ export class LoveWorld {
     this.flyingGroup = new THREE.Group();
     this.scene.add(this.flyingGroup);
     this.photoMeshes = [];
-    const geometry = new THREE.PlaneGeometry(2.2, 2.75);
+    const geometry = new THREE.PlaneGeometry(this.isMobile ? 1.7 : 2.2, this.isMobile ? 2.14 : 2.75);
 
     this.textures.forEach((texture, index) => {
       const material = new THREE.MeshBasicMaterial({ map: texture, transparent: true, opacity: 0, side: THREE.DoubleSide });
       const mesh = new THREE.Mesh(geometry, material);
-      mesh.position.set((Math.random() - 0.5) * 16, -10 - Math.random() * 18, -4 + Math.random() * 10);
+      const spread = this.isMobile ? 10 : 16;
+      mesh.position.set((Math.random() - 0.5) * spread, -10 - Math.random() * 18, -4 + Math.random() * 10);
       mesh.rotation.z = (Math.random() - 0.5) * 0.28;
       mesh.userData = {
         speed: 0.012 + Math.random() * 0.018,
@@ -237,9 +248,10 @@ export class LoveWorld {
     addEventListener("resize", () => {
       this.camera.aspect = innerWidth / innerHeight;
       this.camera.updateProjectionMatrix();
+      this.particleText.resize();
       this.renderer.setSize(innerWidth, innerHeight);
       this.composer.setSize(innerWidth, innerHeight);
-      this.renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+      this.renderer.setPixelRatio(Math.min(devicePixelRatio, this.isMobile ? 1.35 : 1.75));
     });
 
     this.canvas.addEventListener("pointerdown", (event) => {

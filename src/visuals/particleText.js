@@ -37,7 +37,8 @@ function sampleText(text, maxPoints) {
 export class ParticleText {
   constructor(scene, color) {
     this.scene = scene;
-    this.count = window.innerWidth < 640 ? 1500 : 2800;
+    this.isMobile = matchMedia("(pointer: coarse)").matches || window.innerWidth < 768;
+    this.count = this.isMobile ? 1250 : 2800;
     this.positions = new Float32Array(this.count * 3);
     this.targets = new Float32Array(this.count * 3);
     this.velocities = new Float32Array(this.count * 3);
@@ -58,7 +59,7 @@ export class ParticleText {
     this.geometry.setAttribute("position", new THREE.BufferAttribute(this.positions, 3));
     this.material = new THREE.PointsMaterial({
       color,
-      size: window.innerWidth < 640 ? 0.065 : 0.052,
+      size: this.isMobile ? 0.072 : 0.052,
       transparent: true,
       opacity: 0,
       blending: THREE.AdditiveBlending,
@@ -66,7 +67,15 @@ export class ParticleText {
       sizeAttenuation: true,
     });
     this.points = new THREE.Points(this.geometry, this.material);
+    this.resize();
     this.scene.add(this.points);
+  }
+
+  resize() {
+    const aspect = window.innerWidth / Math.max(1, window.innerHeight);
+    const scale = aspect < 0.7 ? 0.48 : aspect < 1 ? 0.66 : aspect < 1.35 ? 0.82 : 1;
+    this.points.scale.setScalar(scale);
+    this.material.size = this.isMobile ? 0.072 / Math.max(scale, 0.55) : 0.052;
   }
 
   setText(text) {
