@@ -120,18 +120,18 @@ function handleSphereClick() {
   sphereClickCount += 1;
   if (sphereClickCount === 1) {
     world.camera.position.z = Math.max(10.8, world.camera.position.z - 3.2);
-    setHint("Chạm lần nữa để giải phóng những kỷ niệm");
+    setHint("Chạm lần nữa đê");
     return;
   }
 
   setHint("");
   world.onSphereClick = null;
   world.explodeToFlying();
-  setTimeout(() => {
-    setHint("Những khoảnh khắc vẫn luôn ở quanh ta", 3000);
-    elements.nextButton.textContent = "Mở lá thư";
-    elements.nextButton.hidden = false;
-  }, 1900);
+  // setTimeout(() => {
+  //   setHint("Những khoảnh khắc vẫn luôn ở quanh ta", 3000);
+  //   elements.nextButton.textContent = "Mở lá thư";
+  //   elements.nextButton.hidden = false;
+  // }, 1900);
 }
 
 elements.nextButton.addEventListener("click", () => {

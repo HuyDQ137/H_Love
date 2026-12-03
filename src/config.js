@@ -41,9 +41,9 @@ export const giftConfig = {
     heading: "Một lá thư dành cho em",
     text: `Gửi cô gái đặc biệt,
 
-Chả biết nói gì nên gửi thư chúc thi tốt nhé, học hành cố gắng ngủ sớm ha để có người nhắn nhắc a dậy sáng mai nữa.
+Chả biết nói gì nên gửi thư chúc thi tốt nhé, học hành cố gắng ngủ sớm ha để có người nhắn nhắc a dậy sáng mai nữa chứ.
 
-Anh chỉ nhắn nhủ thế thui xong giờ anh đi ngủ đây hihi. Dự án tối nay làm xong ùi ♥♥♥`,
+Anh chỉ nhắn nhủ thế thui xong giờ anh đi ngủ đây hihi. Mong sớm được gặp em ♥♥♥`,
     photo: "",
     caption: "Nhân ngày bình thường như bao ngày khác ♥",
     signature: "Chú voi con ♥",
