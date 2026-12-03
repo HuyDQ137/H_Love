@@ -1,6 +1,23 @@
 import "./styles.css";
-import { giftConfig } from "./config.js";
+import { giftConfig as rawGiftConfig } from "./config.js";
 import { LoveWorld } from "./visuals/loveWorld.js";
+
+// Đường dẫn trong config có thể bắt đầu bằng `/`. Khi deploy tại
+// https://huydq137.github.io/H_Love/, hàm này tự thêm base `/H_Love/`.
+function resolvePublicAsset(path) {
+  if (!path || /^(?:https?:|data:|blob:)/i.test(path)) return path;
+  return `${import.meta.env.BASE_URL}${path.replace(/^\.?\//, "")}`;
+}
+
+const giftConfig = {
+  ...rawGiftConfig,
+  photos: rawGiftConfig.photos.map(resolvePublicAsset),
+  music: resolvePublicAsset(rawGiftConfig.music),
+  letter: {
+    ...rawGiftConfig.letter,
+    photo: resolvePublicAsset(rawGiftConfig.letter.photo),
+  },
+};
 
 const $ = (selector) => document.querySelector(selector);
 const elements = {

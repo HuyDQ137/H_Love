@@ -57,6 +57,18 @@ npm run build
 
 Kết quả nằm trong thư mục `dist`.
 
+## Deploy lên GitHub Pages
+
+Dự án đã có workflow `.github/workflows/deploy.yml`. Mỗi lần mã nguồn được
+push lên nhánh `main`, GitHub Actions sẽ tự cài dependencies, build và deploy.
+
+Trên GitHub, mở **Settings → Pages** và đặt **Source** thành **GitHub Actions**.
+Sau khi workflow hoàn tất, website có địa chỉ:
+
+```text
+https://huydq137.github.io/H_Love/
+```
+
 ## Tối ưu ảnh
 
 - Nên dùng WebP hoặc JPG.
