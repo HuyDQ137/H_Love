@@ -127,11 +127,11 @@ function handleSphereClick() {
   setHint("");
   world.onSphereClick = null;
   world.explodeToFlying();
-  // setTimeout(() => {
-  //   setHint("Những khoảnh khắc vẫn luôn ở quanh ta", 3000);
-  //   elements.nextButton.textContent = "Mở lá thư";
-  //   elements.nextButton.hidden = false;
-  // }, 1900);
+  setTimeout(() => {
+    setHint("", 3000);
+    elements.nextButton.textContent = "Mở lá thư";
+    elements.nextButton.hidden = false;
+  }, 1900);
 }
 
 elements.nextButton.addEventListener("click", () => {
